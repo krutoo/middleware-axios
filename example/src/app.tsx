@@ -1,10 +1,10 @@
-import { useCallback, useState } from 'react';
+import { type FC, useCallback, useState } from 'react';
 import { create } from 'middleware-axios';
 
-export function App() {
-  const [events, setEvents] = useState(() => []);
+export const App: FC = () => {
+  const [events, setEvents] = useState<Array<string>>(() => []);
 
-  const captureEvent = useCallback(event => {
+  const captureEvent = useCallback((event: string) => {
     setEvents(list => [...list, event]);
   }, []);
 
@@ -12,7 +12,6 @@ export function App() {
     setEvents([]);
 
     const client = create({
-      baseURL: 'https://jsonplaceholder.typicode.com/',
       timeout: 5000,
     });
 
@@ -24,6 +23,8 @@ export function App() {
 
       captureEvent(`Request duration: ${Date.now() - startTime}ms`);
       captureEvent('[Middleware #1] finished');
+
+      return response;
     });
 
     client.use(async (config, next) => {
@@ -32,6 +33,8 @@ export function App() {
       const response = await next(config);
 
       captureEvent('[Middleware #2] finished');
+
+      return response;
     });
 
     client.use(async (config, next) => {
@@ -40,13 +43,16 @@ export function App() {
       const response = await next(config);
 
       captureEvent('[Middleware #3] finished');
+
+      return response;
     });
 
     async function run() {
       captureEvent('Before calling request');
 
-      await client.get('/posts', {
+      await client.get('/api/posts', {
         params: {
+          delay: 320,
           userId: 2,
         },
       });
@@ -72,4 +78,4 @@ export function App() {
       </div>
     </div>
   );
-}
+};

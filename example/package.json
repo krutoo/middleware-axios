@@ -4,16 +4,24 @@
   "private": true,
   "version": "0.0.0",
   "scripts": {
-    "dev": "rsbuild dev --open",
-    "build": "rsbuild build",
-    "preview": "rsbuild preview"
+    "check": "tsc -p . --noEmit",
+    "fmt": "prettier . --write",
+    "preparing": "npm i --no-audit --no-fund --no-save ../middleware-axios-0.0.0.tgz",
+    "dev": "rspack dev"
   },
   "dependencies": {
+    "express": "^5.3.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@rsbuild/core": "1.0.5",
-    "@rsbuild/plugin-react": "1.0.1-beta.13"
+    "@krutoo/utils": "^0.0.40",
+    "@rspack/cli": "^2.3.6",
+    "@rspack/core": "^2.3.6",
+    "@rspack/dev-server": "^2.2.3",
+    "@types/express": "^5.0.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "css-loader": "^7.1.5"
   }
 }
