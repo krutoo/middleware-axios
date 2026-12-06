@@ -10,7 +10,9 @@ export interface Middleware<R> {
   (
     config: AxiosRequestConfig,
     next: Next<R>,
-    instanceDefaults: AxiosInstance['defaults'],
+    extras: {
+      axiosInstance: AxiosInstance;
+    },
   ): Promise<AxiosResponse<R>>;
 }
 
@@ -24,7 +26,7 @@ export interface AxiosInstanceWrapper {
   put: AxiosInstance['put'];
   patch: AxiosInstance['patch'];
 
-  axiosInstance: AxiosInstance;
-
   use: <R = any>(middleware: Middleware<R>) => AxiosInstanceWrapper;
+
+  axiosInstance: AxiosInstance;
 }
