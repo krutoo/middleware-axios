@@ -86,14 +86,14 @@ describe('create', () => {
     expect(JSON.parse(requests[7]!.data as string)).toEqual({ age: 30 });
   });
 
-  test('passes config, next and instance defaults to middleware', async () => {
+  test('passes config, next and context to middleware', async () => {
     const { api, requests } = createRecordingApi({ timeout: 1000 });
     const configs: AxiosRequestConfig[] = [];
-    const defaults: unknown[] = [];
+    const contexts: unknown[] = [];
 
-    api.use(async (config, next, instanceDefaults) => {
+    api.use(async (config, next, context) => {
       configs.push(config);
-      defaults.push(instanceDefaults);
+      contexts.push(context);
 
       return next({
         ...config,
@@ -105,8 +105,8 @@ describe('create', () => {
 
     expect(response.data).toEqual({ ok: true });
     expect(configs).toEqual([{ url: '/user', method: 'get', params: { id: 1 } }]);
-    expect(defaults).toHaveLength(1);
-    expect(defaults[0]).toBe(api.axiosInstance.defaults);
+    expect(contexts).toHaveLength(1);
+    expect(contexts[0]).toEqual({ axiosInstance: api.axiosInstance });
     expect(api.axiosInstance.defaults.timeout).toBe(1000);
     expect(requests[0]!.headers.get('X-Middleware')).toBe('yes');
   });
