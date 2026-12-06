@@ -20,26 +20,27 @@ Wrap axios instance (interface will be saved):
 
 ```js
 import { create } from 'middleware-axios';
+import { logger } from '#app/logger';
 
-// create wrapped instance in the same way as normal axios instance
-const api = create({
+const client = create({
   baseURL: 'https://some-domain.com/api/',
 });
 
-// add middleware if you want
-api.use(async (config, next, defaults) => {
+// example of logger middleware
+client.use(async (config, next, defaults) => {
   // do something before request start...
+  logger.info(`request "${config.url}"`);
 
-  // ...can use axios instance.defaults...
-  console.log('baseURL:', defaults.baseURL);
-
-  await next(config); // calling next is required
+  const response = await next(config);
 
   // ...and do something after
+  logger.info(`response "${config.url}" is "${response.status}"`);
+
+  return response;
 });
 
 // use like normal axios
-api.get('/user/12345').then(response => {
+client.get('/user/12345').then(response => {
   console.log(response.data);
   console.log(response.status);
   console.log(response.statusText);
@@ -47,19 +48,6 @@ api.get('/user/12345').then(response => {
   console.log(response.config);
 });
 
-console.log(api.axiosInstance); // pure instance
+// pure instance access
+console.log(client.axiosInstance);
 ```
-
-### Instance methods
-
-The available instance methods are listed below.
-Each method works like in original axios instance.
-
-- **axios.request(config)**
-- **axios.get(url[, config])**
-- **axios.delete(url[, config])**
-- **axios.head(url[, config])**
-- **axios.options(url[, config])**
-- **axios.post(url[, data[, config]])**
-- **axios.put(url[, data[, config]])**
-- **axios.patch(url[, data[, config]])**
