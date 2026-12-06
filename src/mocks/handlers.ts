@@ -1,6 +1,6 @@
-import { http, HttpResponse } from 'msw';
+import { type HttpHandler, HttpResponse, http } from 'msw';
 
-export const handlers = [
+export const handlers: HttpHandler[] = [
   http.get('https://api.backend.dev/user', () => {
     return HttpResponse.json(
       {
