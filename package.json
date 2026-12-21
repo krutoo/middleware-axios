@@ -21,6 +21,21 @@
   "bugs": {
     "url": "https://github.com/krutoo/middleware-axios/issues"
   },
+  "engines": {
+    "node": ">=18"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=24.22.0",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": ">=11.9.0",
+      "onFail": "error"
+    }
+  },
   "scripts": {
     "check": "tsc -p . --noEmit",
     "fmt": "prettier . --write",
