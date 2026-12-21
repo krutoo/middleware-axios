@@ -1,78 +1,75 @@
-import { type FC, useCallback, useState } from 'react';
+import { type FC, useCallback, useMemo, useState } from 'react';
 import { create } from 'middleware-axios';
+import { useToasts } from './hooks/use-toasts.ts';
+import type { PostsResponse } from './server/index.ts';
+import styles from './app.module.css';
+
+interface QueryState<T> {
+  data: T | null;
+  status: 'initial' | 'pending' | 'success' | 'failure';
+  error: unknown;
+}
 
 export const App: FC = () => {
-  const [events, setEvents] = useState<Array<string>>(() => []);
+  const { items, toast } = useToasts();
 
-  const captureEvent = useCallback((event: string) => {
-    setEvents(list => [...list, event]);
-  }, []);
+  const [posts, setPosts] = useState<QueryState<PostsResponse>>({
+    data: null,
+    status: 'initial',
+    error: null,
+  });
 
-  const onClick = useCallback(() => {
-    setEvents([]);
-
-    const client = create({
-      timeout: 5000,
-    });
-
-    client.use(async (config, next) => {
-      captureEvent('[Middleware #1] started');
+  const client = useMemo(() => {
+    return create().use(async (config, next) => {
+      toast('Request started');
 
       const startTime = Date.now();
       const response = await next(config);
 
-      captureEvent(`Request duration: ${Date.now() - startTime}ms`);
-      captureEvent('[Middleware #1] finished');
+      toast(`Request duration: ${Date.now() - startTime}ms`);
 
       return response;
     });
+  }, [toast]);
 
-    client.use(async (config, next) => {
-      captureEvent('[Middleware #2] started');
-
-      const response = await next(config);
-
-      captureEvent('[Middleware #2] finished');
-
-      return response;
-    });
-
-    client.use(async (config, next) => {
-      captureEvent('[Middleware #3] started');
-
-      const response = await next(config);
-
-      captureEvent('[Middleware #3] finished');
-
-      return response;
-    });
-
-    async function run() {
-      captureEvent('Before calling request');
-
-      await client.get('/api/posts', {
-        params: {
-          delay: 320,
-          userId: 2,
-        },
-      });
-
-      captureEvent('After calling request');
+  const loadPosts = useCallback(() => {
+    if (posts.status === 'pending') {
+      return;
     }
 
-    run();
-  }, [captureEvent]);
+    setPosts(prev => ({ ...prev, status: 'pending' }));
+
+    client
+      .get('/api/posts?delay=1000')
+      .then(res => {
+        setPosts({ data: res.data, status: 'success', error: null });
+      })
+      .catch(error => {
+        setPosts(prev => ({ ...prev, error }));
+      });
+  }, [client, posts]);
 
   return (
-    <div>
+    <div className={styles.root}>
       <h1>middleware-axios example</h1>
 
-      <button onClick={onClick}>Fetch data</button>
+      <button onClick={loadPosts} disabled={posts.status === 'pending'}>
+        Load posts
+      </button>
 
-      <div className='console'>
-        {events.map((event, index) => (
-          <div key={index} className='item'>
-            {event}
+      <div className={styles.posts}>
+        {posts.data?.items.map(post => (
+          <div key={post.id} className={styles.post}>
+            <h3>{post.title}</h3>
+            <div className={styles.excerpt}>{post.body}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className={styles.toasts}>
+        {items.map(item => (
+          <div key={item.id} className={styles.toast}>
+            {item.message}
           </div>
         ))}
       </div>

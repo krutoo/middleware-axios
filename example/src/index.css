@@ -18,9 +18,6 @@ body {
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
   font-size: 16px;
-  margin: auto;
-  width: 100%;
-  max-width: 1024px;
   color: #222;
   min-height: 100%;
   padding: 32px;
@@ -28,31 +25,33 @@ body {
 
 h1 {
   font-size: 32px;
-  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 20px;
 }
 
 button {
   font-size: 18px;
   padding: 8px 16px;
-  border-radius: 4px;
-  background: #3742fa;
-  color: #fff;
-}
-
-button:disabled {
-  opacity: 0.5;
+  border-radius: 6px;
+  border: none;
+  background: #334155;
+  color: #ffffff;
+  transition: background-color 0.2s ease;
 }
 
 button:not(:disabled):hover {
-  background: #5352ed;
+  background: #1e293b;
   cursor: pointer;
 }
 
-.console {
-  margin-top: 24px;
-}
-
-.console .item {
-  padding: 12px 0;
-  border-bottom: 1px solid #eee;
+button:disabled {
+  background: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
 }

@@ -50,6 +50,7 @@ const config: Configuration[] = [
   },
   {
     name: 'server',
+    target: 'node',
     entry: {
       index: './src/server/index.ts',
     },
@@ -59,29 +60,19 @@ const config: Configuration[] = [
       publicPath: '/server',
       module: true,
     },
+    externals: utils.nodeExternals(),
     externalsPresets: {
       node: true,
     },
-    externals: [
-      //
-      utils.nodeExternals({
-        importType: 'module',
-        allow: [/css-loader/],
-      }),
-    ],
     plugins: [
       //
       utils.pluginTypeScript(),
-      utils.pluginCSS({
-        extract: false,
-      }),
       utils.pluginExec({
         when: 'always',
         script: 'node dist/server/index.js',
         blocking: false,
       }),
     ],
-    devServer: false,
   },
 ];
 

@@ -1,6 +1,13 @@
 import { wait } from '@krutoo/utils';
 import express from 'express';
-import { posts } from './data.ts';
+import { type Post, posts } from './data.ts';
+
+export interface PostsResponse {
+  items: Post[];
+  limit: number;
+  skip: number;
+  total: number;
+}
 
 const app = express();
 
@@ -16,12 +23,12 @@ app.use(async (req, res, next) => {
 
 // API endpoints
 app.get('/posts', async (req, res) => {
-  const limit = parseInt(`${req.query.limit ?? '10'}`) || 0;
+  const limit = parseInt(`${req.query.limit ?? '25'}`) || 0;
   const skip = parseInt(`${req.query.skip ?? '0'}`) || 0;
 
   res.contentType('application/json').send(
     JSON.stringify({
-      posts: posts.slice(skip, skip + limit),
+      items: posts.slice(skip, skip + limit),
       limit,
       skip,
       total: posts.length,

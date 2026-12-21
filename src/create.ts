@@ -2,7 +2,7 @@ import axios, { type AxiosResponse, type CreateAxiosDefaults } from 'axios';
 import type { AxiosInstanceWrapper, Middleware } from './types.ts';
 import { ArgsToConfig } from './utils.ts';
 
-export function create(instanceConfig: CreateAxiosDefaults): AxiosInstanceWrapper {
+export function create(instanceConfig?: CreateAxiosDefaults): AxiosInstanceWrapper {
   const axiosInstance = axios.create(instanceConfig);
 
   let request = axiosInstance.request.bind(axiosInstance);

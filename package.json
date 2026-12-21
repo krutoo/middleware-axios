@@ -24,12 +24,13 @@
   "scripts": {
     "check": "tsc -p . --noEmit",
     "fmt": "prettier . --write",
+    "lint": "eslint --flag unstable_native_nodejs_ts_config . && prettier . --check",
     "test": "node --import ./scripts/setup-tests.ts --test",
     "build": "node ./scripts/build.ts",
     "prepare": "husky"
   },
   "devDependencies": {
-    "@krutoo/presets": "^0.0.3",
+    "@krutoo/presets": "^0.0.4",
     "@std/expect": "npm:@jsr/std__expect@^1.0.20",
     "@types/node": "^24.19.4",
     "axios": "^1.22.0",
