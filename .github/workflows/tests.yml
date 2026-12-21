@@ -13,6 +13,25 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm ci
-      - run: npm run check
+          node-version: '24.x'
+
+      - name: Install dependencies
+        run: |
+          npm ci
+
+      - name: Static analysis
+        run: |
+          npm run check
+
+      - name: Unit tests
+        run: |
+          npm run test
+
+      - name: Lint
+        run: |
+          npm run lint
+
+      - name: Build and pack
+        run: |
+          npm run build
+          npm pack
